@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>vaquiillaa: Windows apps that play with your screen</title>
-<meta name="description" content="Loft, Pluck, Afterglow, Earshot and Undertow. Five small Windows apps, and a page where each name does what its app does.">
-<meta name="theme-color" content="#1f3bff">
+<title>vaquiillaa</title>
+<meta name="description" content="Small apps for Windows: Loft, Pluck, Afterglow, Earshot and Undertow.">
+<meta name="theme-color" content="#edf0f0">
 <link rel="canonical" href="https://vaquiillaa.github.io/">
 <link rel="icon" href="assets/loft.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vaquiillaa.github.io/">
-<meta property="og:title" content="vaquiillaa: Windows apps that play with your screen">
-<meta property="og:description" content="Five small Windows apps. Each name does what its app does.">
+<meta property="og:title" content="vaquiillaa">
+<meta property="og:description" content="Small apps for Windows.">
 <meta property="og:image" content="https://vaquiillaa.github.io/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -19,68 +19,48 @@
 <script type="module" src="main.js"></script>
 </head>
 <body>
-<a class="skip" href="#loft">Skip to the apps</a>
+<header>
+  <a href="/">vaquiillaa</a>
+  <nav><button id="still" hidden>Pause videos</button> <a href="https://github.com/vaquiillaa">GitHub</a></nav>
+</header>
 <main>
+<h1>I make small apps for Windows.</h1>
 
-<section id="loft">
-  <header>
-    <h1><b>vaquiillaa</b> makes small Windows apps. Each name here does what its app does.</h1>
-    <a href="https://github.com/vaquiillaa">GitHub</a>
-  </header>
-  <div class="stage"><h2 class="name">LOFT</h2></div>
-  <div class="info">
-    <p>Alt+Tab, but your real windows lift off the desktop. They stay live while they float, so a video keeps playing. Type a few letters to find one.</p>
-    <p class="do"><a class="button" href="https://github.com/vaquiillaa/loft/releases/latest">Download Loft</a> <button class="link" data-shot="loft-open" data-alt="Loft open: nine windows floating over a pale desktop, with a search box above them">See it running</button></p>
+<article id="loft">
+  <video poster="assets/loft.webp" width="1600" height="1000" muted loop playsinline preload="none" aria-label="Loft: overlapping windows spread out over the desktop, the pointer passes over them, and typing bud brings up the budget"><source src="assets/loft-small.mp4" media="(max-width: 760px)"><source src="assets/loft.mp4"></video>
+  <h2>Loft</h2>
+  <p>Press Alt+Q and all your open windows spread out. Click the one you want, or type part of its name.</p>
+  <div>
+    <p><a class="button" href="https://github.com/vaquiillaa/loft/releases/latest">Download Loft</a> <a href="https://github.com/vaquiillaa/loft">Source code</a></p>
+    <p class="small">It's free. Windows will warn you the first time because the app isn't signed.</p>
   </div>
-  <p class="try"><kbd>Alt+Q</kbd> Press L, O, F or T. Or tap one.</p>
-</section>
+</article>
 
-<section id="pluck">
-  <h2 class="name">PLUCK</h2>
-  <p class="try"><kbd>Alt+C</kbd> Pull a letter out. The original stays, because it is a copy.</p>
-  <div class="info">
-    <p>Copy any text you can see, even inside a photo or a paused video. Tables reach your spreadsheet as tables, and columns add themselves up.</p>
-    <p class="do"><button class="link" data-shot="pluck-wave" data-alt="Pluck open: every word on the screen has come loose, from a table, a chat and a photo">See it running</button> <span>Not public yet</span></p>
-  </div>
-</section>
+<p class="note">Loft is the only one you can download for now. The other four aren't out yet.</p>
 
-<section id="afterglow">
-  <div class="info">
-    <p>Go back through the last ten minutes of your screen. Type a word to jump to the moment it was there, or drag over old text to copy it. It all stays in memory, never on disk.</p>
-    <p class="do"><button class="link" data-shot="afterglow-corridor" data-alt="Afterglow open: earlier moments of the screen lined up behind the current one, with a timeline below">See it running</button> <span>Not public yet</span></p>
-  </div>
-  <h2 class="name"><span>AFTER</span><span>GLOW</span></h2>
-  <div class="time">
-    <label for="ago"><kbd>Alt+Z</kbd> Move the name, then drag this back.</label>
-    <output for="ago">Now</output>
-    <input id="ago" type="range" min="-8" max="0" step="0.05" value="0">
-  </div>
-</section>
+<article id="pluck">
+  <video poster="assets/pluck.webp" width="1600" height="1000" muted loop playsinline preload="none" aria-label="Pluck: the words on the screen come loose, a column of prices is selected and added up, then the text in a picture is copied"><source src="assets/pluck-small.mp4" media="(max-width: 760px)"><source src="assets/pluck.mp4"></video>
+  <h2>Pluck</h2>
+  <p>For text you can't select, like a photo or an error message. Drag over it and it's copied. If it's a column of numbers, you also get the total.</p>
+</article>
 
-<section id="earshot">
-  <canvas aria-hidden="true"></canvas>
-  <h2 class="name"><span>EAR</span><span>SHOT</span></h2>
-  <div class="info">
-    <p>See which window is making noise, and hear each one from where it is. Put the video on the left and you hear it on the left.</p>
-    <p class="do"><button class="button" id="sound" aria-pressed="false">Turn sound on</button> <button class="link" data-shot="earshot-waves" data-alt="Earshot open: four apps sending coloured waves across the desktop, each with its volume">See it running</button> <span>Not public yet</span></p>
-  </div>
-  <p class="try"><kbd>Alt+X</kbd> Drag the name left and right. The sound goes with it.</p>
-</section>
+<article id="afterglow">
+  <video poster="assets/afterglow.webp" width="1600" height="1000" muted loop playsinline preload="none" aria-label="Afterglow: the screen goes back two minutes to a message that has since been closed, and its code is copied"><source src="assets/afterglow-small.mp4" media="(max-width: 760px)"><source src="assets/afterglow.mp4"></video>
+  <h2>Afterglow</h2>
+  <p>Scroll back through the last ten minutes of your screen. Good for codes you closed too fast. Nothing gets saved to disk.</p>
+</article>
 
-<section id="undertow">
-  <canvas aria-hidden="true"></canvas>
-  <h2 class="name"><span>UNDER</span><span>TOW</span></h2>
-  <div class="info">
-    <p>A black hole for your desktop. Light bends around it the way general relativity says it should. It eats everything on the screen, then gives it all back.</p>
-    <p class="do"><button class="button" id="feed">Feed it</button> <span>Not public yet</span></p>
-  </div>
-  <footer>
-    <p>Loft is free and open source. The other four are not public yet.</p>
-    <a href="https://github.com/vaquiillaa/loft">Loft on GitHub</a>
-  </footer>
-</section>
+<article id="earshot">
+  <video poster="assets/earshot.webp" width="1600" height="1000" muted loop playsinline preload="none" aria-label="Earshot: three apps send out rings of sound, and the music is turned down by scrolling over it"><source src="assets/earshot-small.mp4" media="(max-width: 760px)"><source src="assets/earshot.mp4"></video>
+  <h2>Earshot</h2>
+  <p>Shows which app is making noise. Scroll over it to turn it down. If a window is on the left, you hear it on the left.</p>
+</article>
 
+<article id="undertow">
+  <video poster="assets/undertow.webp" width="1600" height="1000" muted loop playsinline preload="none" aria-label="Undertow: a black hole opens in the middle of the desktop, swallows every window, and then the desktop comes back"><source src="assets/undertow-small.mp4" media="(max-width: 760px)"><source src="assets/undertow.mp4"></video>
+  <h2>Undertow</h2>
+  <p>A black hole that eats your desktop. You get it back at the end. It isn't useful.</p>
+</article>
 </main>
-<dialog id="shot" aria-label="The app running over a sample desktop"><img src="assets/loft-open.webp" alt="" loading="lazy"><button autofocus>Close</button></dialog>
 </body>
 </html>

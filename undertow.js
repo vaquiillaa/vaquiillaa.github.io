@@ -1,5 +1,5 @@
-// Undertow for the web: the same Schwarzschild hole as the Windows app (physics.rs, story.rs, scene.hlsl), over a picture of this page.
-import { program } from './wall.js';
+// Undertow for the web: the same Schwarzschild hole as the Windows app, over a picture of its own section.
+import { program, texture, paintName } from './gl.js';
 const NB = 512, NPHI = 256, SUB = 8, BC = 5.1961524, BMAX = 40;
 
 /* Photon paths, G = c = M = 1: u'' = 3u^2 - u, u = 1/r. */
@@ -77,71 +77,33 @@ void main(){ vec2 uv=gl_FragCoord.xy/res; vec3 c=textureLod(colr,uv,0.).rgb,e=te
   c=1.-(1.-c)*exp(-e*1.15); c=mix(c,vec3(1,.97,.92),clamp(flash,0.,1.));
   o=vec4(c+(hash(gl_FragCoord.xy+fract(t)*60.)-.5)/255.,1); }`;
 
-/* A picture of what is on screen: the page itself, drawn by the browser through an SVG. */
-const kept = new Map();
-const asData = url => kept.get(url) ?? kept.set(url, fetch(url).then(r => { if (!r.ok) throw Error(url); return r.blob(); }).then(b => new Promise(ok => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(b); }))).get(url);
-async function sheets() {
-  let css = '';
-  for (const l of document.querySelectorAll('link[rel=stylesheet]')) {
-    try {
-      let text = await (await fetch(l.href)).text();
-      for (const [all, u] of [...text.matchAll(/url\(['"]?([^'")]+\.woff2[^'")]*)['"]?\)/g)]) text = text.replace(all, `url(${await asData(new URL(u, l.href).href)})`);
-      css += text;
-    } catch { /* a missing font only changes the letters of the picture */ }
-  }
-  return css;
-}
-let styles;
-export async function pageShot(wall) {
-  const w = document.documentElement.clientWidth, h = innerHeight, css = await (styles ??= sheets());
-  const body = document.body.cloneNode(true), real = [...document.body.querySelectorAll('*')], fake = [...body.querySelectorAll('*')], jobs = [], drop = [];
-  real.forEach((el, i) => {
-    const f = fake[i];
-    if (el.matches('script, #layer, #pill, .skip')) drop.push(f);
-    else if (el.matches('main > section, footer')) { const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > h) { f.style.height = r.height + 'px'; f.style.boxSizing = 'border-box'; f.replaceChildren(); } }
-  });
-  body.classList.remove('busy');
-  const pic = body.querySelector('#wall');
-  if (pic && wall.canvas) { const img = document.createElement('img'); img.id = 'wall'; img.src = wall.picture(); pic.replaceWith(img); }
-  for (const f of body.querySelectorAll('img')) { f.removeAttribute('loading'); if (!f.src.startsWith('data:')) jobs.push(asData(f.src).then(d => { f.src = d; })); }
-  drop.forEach(f => f.remove()); await Promise.all(jobs);
-  body.style.cssText += `;margin:0;width:${w}px;position:absolute;left:0;top:${-scrollY}px`;
-  for (const f of body.querySelectorAll('#nav')) { f.style.position = 'absolute'; f.style.top = 16 + scrollY + 'px'; }
-  const pinned = body.querySelector('.pin');
-  if (pinned?.style.position === 'fixed') { const at = document.querySelector('.pin').getBoundingClientRect(), home = document.querySelector('.pin-spacer').getBoundingClientRect(); // GSAP fixes it; the copy has no scroll
-    Object.assign(pinned.style, { position: 'absolute', top: at.top - home.top + 'px', left: at.left - home.left + 'px', transform: 'none', translate: 'none' }); }
-  const html = new XMLSerializer().serializeToString(body);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><foreignObject width="100%" height="100%"><html xmlns="http://www.w3.org/1999/xhtml"><head><style>${css.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</style></head>${html}</html></foreignObject></svg>`;
-  const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); await img.decode();
-  const k = Math.min(devicePixelRatio, 2), c = document.createElement('canvas'); c.width = w * k; c.height = h * k;
-  const g = c.getContext('2d');
-  g.fillStyle = '#f8e9e2'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
-  g.getImageData(0, 0, 1, 1); // throws here, not halfway through, if the browser forbids reading it
-  return c;
-}
+const smooth = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
 
-const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
-
-export async function undertow({ layer, wall, calm, at, onEnd }) {
-  const cv = document.createElement('canvas'), gl = cv.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' });
+export default async function ({ s, all, live, calm, clamp }) {
+  const cv = s.querySelector('canvas'), button = s.querySelector('#feed'), text = [...s.querySelectorAll('.info > p:first-child, .do span, footer p, footer a')], gl = cv.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' });
   if (!gl || !(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'))) throw Error('WebGL2 with float targets is missing');
-  const shot = await pageShot(wall);
-  const W = cv.width = innerWidth, H = cv.height = innerHeight, S = H / 1200;
-  const tex = (unit, min = gl.LINEAR) => { const x = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, x);
-    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, min], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); return x; };
   const mip = gl.LINEAR_MIPMAP_LINEAR, { path, bend } = tables();
-  tex(0, mip); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, shot); gl.generateMipmap(gl.TEXTURE_2D);
-  tex(1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, NB, NPHI, 0, gl.RED, gl.FLOAT, path);
-  tex(2); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, NB, 1, 0, gl.RED, gl.FLOAT, bend);
-  const colr = tex(3); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, W, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-  const emis = tex(4, mip); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, W, H, 0, gl.RGBA, gl.HALF_FLOAT, null); gl.generateMipmap(gl.TEXTURE_2D);
-  const fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
-  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, colr, 0); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT1, gl.TEXTURE_2D, emis, 0);
-  gl.drawBuffers([gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1]);
-  if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw Error('framebuffer');
+  texture(gl, 0, mip); texture(gl, 1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, NB, NPHI, 0, gl.RED, gl.FLOAT, path);
+  texture(gl, 2); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, NB, 1, 0, gl.RED, gl.FLOAT, bend);
+  const colr = texture(gl, 3), emis = texture(gl, 4, mip), fb = gl.createFramebuffer();
   const names = ['res', 'hole', 'M', 't', 'K', 'eaten', 'flash', 'waveR', 'waveA', 'disk', 'tilt', 'roll'];
-  const progs = [SCENE, FINAL].map(src => { const p = program(gl, src); gl.useProgram(p); ['desk', 'path', 'bend', 'colr', 'emis'].forEach((n, i) => gl.uniform1i(gl.getUniformLocation(p, n), i)); return { p, u: names.map(n => gl.getUniformLocation(p, n)) }; });
-  gl.viewport(0, 0, W, H);
+  const progs = (await Promise.all([SCENE, FINAL].map(src => program(gl, src)))).map(p => { gl.useProgram(p); ['desk', 'path', 'bend', 'colr', 'emis'].forEach((n, i) => gl.uniform1i(gl.getUniformLocation(p, n), i)); return { p, u: names.map(n => gl.getUniformLocation(p, n)) }; });
+  let W, H, S, k, nameY;
+
+  /* What the hole eats: every word but the button, painted where the browser has them. */
+  const size = () => {
+    const box = s.getBoundingClientRect(), c = document.createElement('canvas'), g = c.getContext('2d'); k = Math.min(devicePixelRatio, 1.5);
+    W = c.width = cv.width = Math.round(s.clientWidth * k); H = c.height = cv.height = Math.round(s.clientHeight * k); S = Math.min(H, W * 1.3) / 1200;
+    g.fillStyle = '#0a0a0c'; g.fillRect(0, 0, W, H); g.scale(k, k); g.fillStyle = '#f1efe9'; paintName(g, all, box); const q = s.querySelector('.name'); nameY = (q.offsetTop + q.offsetHeight * .55) * k;
+    const r = document.createRange(); g.font = `400 ${getComputedStyle(text[0]).fontSize} Archivo`; g.textBaseline = 'middle';
+    for (const node of text.map(el => el.firstChild)) for (const m of node.data.matchAll(/\S+/g)) { r.setStart(node, m.index); r.setEnd(node, m.index + m[0].length); const q = r.getBoundingClientRect(); g.fillText(m[0], q.left - box.left, q.top - box.top + q.height / 2 + 1); if (node.parentNode.href) g.fillRect(q.left - box.left - 3, q.bottom - box.top, q.width + 3, 2); }
+    gl.activeTexture(gl.TEXTURE0); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D);
+    gl.activeTexture(gl.TEXTURE3); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, W, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.activeTexture(gl.TEXTURE4); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, W, H, 0, gl.RGBA, gl.HALF_FLOAT, null); gl.generateMipmap(gl.TEXTURE_2D);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, colr, 0); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT1, gl.TEXTURE_2D, emis, 0);
+    gl.drawBuffers([gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1]); gl.viewport(0, 0, W, H);
+    if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw Error('framebuffer');
+  };
   const draw = v => progs.forEach(({ p, u }, i) => {
     gl.bindFramebuffer(gl.FRAMEBUFFER, i ? null : fb); gl.useProgram(p);
     names.forEach((n, j) => Array.isArray(v[n]) ? gl.uniform2f(u[j], ...v[n]) : gl.uniform1f(u[j], v[n] ?? 0));
@@ -149,42 +111,35 @@ export async function undertow({ layer, wall, calm, at, onEnd }) {
     if (!i) { gl.activeTexture(gl.TEXTURE4); gl.generateMipmap(gl.TEXTURE_2D); }
   });
 
-  // The story of the app, a little quicker: it opens, eats, stays alone, collapses and gives the page back.
-  const mouse = at ? [clamp(at[0], W * .2, W * .8), clamp(at[1], H * .25, H * .7)] : [W / 2, H / 2], pos = [...mouse], vel = [0, 0], diag2 = W * W + H * H;
-  let feed = false, quit = false, phase = 'alive', since = 0, t = 0, eaten = 0, rate = 0, m0 = 0, k0 = 0, last = performance.now(), dead = false, ended = false;
-  const grown = e => S * (15 + 27 * smooth(e)) * (W < 700 ? .62 : 1), kill = () => diag2 * 1.65 * eaten ** 3, go = p => { phase = p; since = 0; };
-  const step = dt => {
-    t += dt; since += dt;
-    for (const a of [0, 1]) { vel[a] += ((mouse[a] - pos[a]) * 9 - vel[a] * 5) * dt; pos[a] += vel[a] * dt; }
-    const p = { res: [W, H], hole: [...pos], t, waveR: -1e5, tilt: .2 + clamp(vel[1] / H * .12, -.12, .3), roll: -.22 + clamp(vel[0] / W * .25, -.4, .4) };
+  // It waits near the name. Holding feeds it; full, it collapses and gives everything back.
+  let aim = null, idle = 9, feed = false, auto = false, phase = 'alive', since = 0, eaten = 0, rate = 0, m0 = 0, k0 = 0, pos = null, vel = [0, 0];
+  const grown = e => S * (17 + 26 * smooth(e)), kill = () => (W * W + H * H) * 1.65 * eaten ** 3, go = p => { phase = p; since = 0; };
+  size();
+  const again = live(s, (dt, t) => {
+    since += dt; idle += dt;
+    const goal = aim && idle < 4 ? [aim[0] * W, aim[1] * H] : [W * (.6 + .2 * Math.sin(t * .33)), nameY + H * .06 * Math.sin(t * .51)]; pos ??= [...goal];
+    for (const a of [0, 1]) { vel[a] += ((goal[a] - pos[a]) * 7 - vel[a] * 5) * dt; pos[a] += vel[a] * dt; }
+    const p = { res: [W, H], hole: pos, t: t + 3, waveR: -1e5, tilt: .2 + clamp(vel[1] / H * .12, -.12, .3), roll: -.22 + clamp(vel[0] / W * .25, -.4, .4) };
     if (phase === 'alive') {
-      if (t > 2) { rate += ((feed ? 1 / 7 : 1 / 30) - rate) * Math.min(1, dt * 3); eaten += rate * dt; }
-      const x = Math.min(1, t / 2.2); p.M = grown(eaten) * Math.max(0, 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2);
-      p.disk = smooth((t - .8) / 2.2) * (.5 + .5 * smooth(eaten * 5));
-      if (eaten >= 1) { eaten = 1; go('void'); }
-      if (quit) go('collapse');
-    } else if (phase === 'void') { p.M = grown(1); p.disk = 1; if (since > 2.6 || quit) go('collapse'); }
-    else if (phase === 'collapse') { const x = Math.min(1, since / .75); p.M = m0 * (1 - x ** 3); p.disk = 1 - x * x; if (since > 1.2) { k0 = kill(); go('bang'); } }
+      rate += ((feed || auto ? .24 : -.1) - rate) * Math.min(1, dt * 4); eaten = clamp(eaten + rate * dt, 0, 1);
+      p.M = grown(eaten); p.disk = .6 + .4 * smooth(eaten * 4); if (eaten >= 1) go('void');
+    } else if (phase === 'void') { p.M = grown(1); p.disk = 1; if (since > 1.6) go('collapse'); }
+    else if (phase === 'collapse') { const x = Math.min(1, since / .75); p.M = m0 * (1 - x ** 3); p.disk = 1 - x * x; if (since > 1.1) { k0 = kill(); go('bang'); } }
     else {
-      const x = Math.min(1, since / 1.5); eaten = 0; p.M = 0; p.K = k0 * (1 - x) ** 9; p.eaten = k0 > 1 ? .12 * (1 - x) : 0;
-      if (!calm) { p.flash = .8 * Math.exp(-since * 4.5) * (1 - x); p.waveR = since * 1.25 * H; p.waveA = 90 * S * (1 - x) ** 2; }
-      if (since > 1.6) ended = true;
-      return p;
+      const x = Math.min(1, since / 1.5); eaten = 0; rate = 0; auto = false; p.M = 0; p.K = k0 * (1 - x) ** 9; p.eaten = .12 * (1 - x);
+      p.flash = .55 * Math.exp(-since * 4.5) * (1 - x); p.waveR = since * 1.25 * H; p.waveA = 90 * S * (1 - x) ** 2;
+      if (since > 1.5) { const y = smooth((since - 1.5) / 1.6); p.M = grown(0) * y; p.disk = .6 * y; if (y >= 1) go('alive'); }
+      return draw(p);
     }
     if (phase !== 'collapse') m0 = p.M;
-    p.eaten = eaten; p.K = kill(); return p;
-  };
-  const move = e => { mouse[0] = e.clientX; mouse[1] = e.clientY; }, down = e => { move(e); feed = true; }, up = () => { feed = false; };
-  layer.addEventListener('pointermove', move); layer.addEventListener('pointerdown', down);
-  for (const n of ['pointerup', 'pointercancel']) addEventListener(n, up);
-  layer.hidden = false; layer.append(cv);
-  let over; const finished = new Promise(r => { over = r; });
-  const frame = now => {
-    if (dead) return;
-    draw(step(Math.min(.05, (now - last) / 1000))); last = now;
-    if (ended) { dead = true; for (const n of ['pointerup', 'pointercancel']) removeEventListener(n, up); gl.getExtension('WEBGL_lose_context')?.loseContext(); cv.remove(); over(); onEnd(); return; }
-    requestAnimationFrame(frame);
-  };
-  draw(step(0)); requestAnimationFrame(frame);
-  return { close() { quit = true; return finished; } };
+    p.eaten = eaten; p.K = kill(); draw(p);
+  });
+  s.classList.add('live'); addEventListener('resize', () => { size(); again(); });
+  if (calm) { button.hidden = true; return; }
+  const move = e => { const b = s.getBoundingClientRect(); aim = [clamp((e.clientX - b.left) / b.width, .08, .92), clamp((e.clientY - b.top) / b.height, .1, .85)]; idle = 0; };
+  s.addEventListener('pointermove', e => { if (!e.target.closest('button, a')) move(e); });
+  s.addEventListener('pointerdown', e => { if (!e.target.closest('button, a') && !e.button) { move(e); feed = true; } });
+  for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { feed = false; });
+  s.addEventListener('contextmenu', e => { if (feed) e.preventDefault(); });
+  button.addEventListener('click', () => { auto = true; });
 }

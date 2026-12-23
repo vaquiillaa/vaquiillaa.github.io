@@ -54,7 +54,7 @@ export default async function ({ s, all, live, calm, clamp }) {
     await (on ? audio.resume() : audio?.suspend()); button.setAttribute('aria-pressed', on); button.textContent = on ? 'Turn sound off' : 'Turn sound on';
   };
   button.addEventListener('click', () => sound(audio?.state !== 'running'));
-  new IntersectionObserver(([e]) => { if (!e.isIntersecting && audio?.state === 'running') sound(false); }).observe(s);
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting && audio?.state === 'running') sound(false); }, { rootMargin: '-1px' }).observe(s); // sections touch, and touching counts as visible
 
   const draw = live(s, (dt, t) => {
     const i = t / STEP | 0; if (i !== last && !calm) { last = i; play(i % 16); }

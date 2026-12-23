@@ -8,7 +8,7 @@ function live(section, frame) {
   let id = 0, last = 0, t = 0;
   const tick = now => { const dt = Math.min(.05, (now - last) / 1000); last = now; frame(dt, t += dt); id = requestAnimationFrame(tick); };
   if (calm) frame(0, 0);
-  else new IntersectionObserver(([e]) => { cancelAnimationFrame(id); id = 0; if (e.isIntersecting) { last = performance.now(); id = requestAnimationFrame(tick); } }).observe(section);
+  else new IntersectionObserver(([e]) => { cancelAnimationFrame(id); id = 0; if (e.isIntersecting) { last = performance.now(); id = requestAnimationFrame(tick); } }, { rootMargin: '-1px' }).observe(section);
   return () => { if (calm) frame(0, 0); };
 }
 /* One element per letter; screen readers still get the whole word. */

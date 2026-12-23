@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vaquiillaa | Apps that play with your screen</title>
+<meta name="description" content="Loft, Pluck, Afterglow and Undertow: four small Windows apps written in Rust. Try each one on this page.">
+<meta property="og:title" content="Apps that play with your screen">
+<meta property="og:description" content="Four small Windows apps. Try each one on this page.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vaquiillaa.github.io/">
+<meta property="og:image" content="https://vaquiillaa.github.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#8db1ec">
+<link rel="icon" href="assets/loft.png">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#loft">Skip to the apps</a>
+
+<header id="nav">
+  <a class="me" href="#top">vaquiillaa</a>
+  <nav aria-label="Apps"><a href="#loft">Loft</a><a href="#pluck">Pluck</a><a href="#afterglow">Afterglow</a><a href="#undertow">Undertow</a></nav>
+  <a class="gh" href="https://github.com/vaquiillaa">GitHub</a>
+</header>
+
+<main id="top">
+<section id="stage" aria-label="A desktop you can play with">
+  <canvas id="wall" aria-hidden="true"></canvas>
+  <div id="desk">
+    <div id="hello">
+      <h1>Apps that play with your screen</h1>
+      <p>Four small Windows apps, written in Rust. Pick one from the dock to try it here.</p>
+      <a class="button" href="https://github.com/vaquiillaa/loft/releases/latest">Get Loft</a>
+    </div>
+
+    <article class="win" id="w-photo" data-title="Photo">
+      <h2>Photo</h2>
+      <img src="assets/lake.webp" width="640" height="400" alt="Illustration of a lake at dusk with layered hills">
+    </article>
+    <article class="win" id="w-about" data-title="Read me">
+      <h2>Read me</h2>
+      <p>I build tools that make Windows feel alive. They draw straight on the graphics card, stay out of the way until you call them and never use the network.</p>
+      <p class="mouse">You can drag these windows around.</p>
+    </article>
+    <article class="win" id="w-table" data-title="Size of the app">
+      <h2>Size of the app</h2>
+      <table>
+        <thead><tr><th scope="col">App</th><th scope="col">MB</th><th scope="col">Opens with</th></tr></thead>
+        <tbody>
+          <tr><td>Loft</td><td>0.58</td><td>Alt+Q</td></tr>
+          <tr><td>Pluck</td><td>0.58</td><td>Alt+C</td></tr>
+          <tr><td>Afterglow</td><td>0.68</td><td>Alt+Z</td></tr>
+        </tbody>
+      </table>
+    </article>
+    <article class="win" id="w-notes" data-title="Notes">
+      <h2>Notes</h2>
+      <div id="note" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="Notes" spellcheck="false">Write something here. Delete it. Then open Afterglow and take it back.</div>
+    </article>
+    <div id="toast" role="status" hidden><b>New message</b><span>Your code is 482 913</span></div>
+  </div>
+
+  <div id="dock" role="group" aria-label="Run an app on this page">
+    <button data-run="loft"><img src="assets/loft.png" alt="" width="52" height="52"><span>Loft</span></button>
+    <button data-run="pluck"><img src="assets/pluck.png" alt="" width="52" height="52"><span>Pluck</span></button>
+    <button data-run="afterglow"><img src="assets/afterglow.png" alt="" width="52" height="52"><span>Afterglow</span></button>
+    <button data-run="undertow"><img src="assets/undertow.png" alt="" width="52" height="52"><span>Undertow</span></button>
+  </div>
+</section>
+
+<section class="app" id="loft">
+  <div class="words">
+    <h2>Loft</h2>
+    <p>Alt+Tab, but your real windows lift off the desktop. They stay live while they float, so a video keeps playing. Type a few letters to find one.</p>
+    <p class="do"><a class="button" href="https://github.com/vaquiillaa/loft/releases/latest">Get Loft</a><button class="quiet" data-run="loft">Run it on this page</button></p>
+  </div>
+  <img class="grow" src="assets/loft-open.webp" width="1600" height="1000" loading="lazy" alt="Loft with nine windows floating above the desktop">
+</section>
+
+<section class="app" id="pluck">
+  <figure>
+    <img src="assets/pluck-table.webp" width="992" height="620" loading="lazy" alt="A table picked up from the screen, with its sum and average">
+    <img src="assets/pluck-wave.webp" width="1600" height="1000" loading="lazy" alt="A wave of light passing over the screen and freeing every word">
+  </figure>
+  <div class="words">
+    <h2>Pluck</h2>
+    <p>Copy any text you can see, even inside a photo or a paused video. Tables arrive in your spreadsheet as tables, and columns add themselves up.</p>
+    <p class="do"><button class="quiet" data-run="pluck">Run it on this page</button></p>
+  </div>
+</section>
+
+<section class="app" id="afterglow">
+  <div class="pin">
+    <div class="shots">
+      <img src="assets/afterglow-corridor.webp" width="1600" height="1000" loading="lazy" alt="The last minutes of the screen, one behind the other">
+      <img src="assets/afterglow-search.webp" width="1600" height="1000" loading="lazy" alt="Searching for a code that is no longer on the screen">
+      <img src="assets/afterglow-copy.webp" width="1600" height="1000" loading="lazy" alt="Copying text from two minutes ago">
+    </div>
+    <div class="words">
+      <h2>Afterglow</h2>
+      <ol>
+        <li><b>Go back.</b> The last ten minutes of your screen, kept only in memory and never on disk.</li>
+        <li><b>Find it.</b> Type a word and jump to the moment when it was visible.</li>
+        <li><b>Take it.</b> Drag over old text and it is copied, even if the window is gone.</li>
+      </ol>
+      <p class="do"><button class="quiet" data-run="afterglow">Run it on this page</button></p>
+    </div>
+  </div>
+</section>
+
+<section class="app" id="undertow">
+  <img src="assets/undertow-page.webp" width="1600" height="1000" loading="lazy" alt="A black hole bending this page around itself">
+  <div class="words">
+    <h2>Undertow</h2>
+    <p>A black hole for your desktop. Light bends around it the way general relativity says it should, and it eats everything you have open. Then it gives it all back.</p>
+    <p class="do"><button class="quiet" data-run="undertow">Let it eat this page</button></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Loft is open source and ready to download. Pluck, Afterglow and Undertow are not public yet.</p>
+  <p><a href="https://github.com/vaquiillaa">github.com/vaquiillaa</a></p>
+</footer>
+
+<div id="layer" hidden></div>
+<div id="pill" role="status" hidden><span></span><button type="button">Close</button></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

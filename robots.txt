@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vaquiillaa.github.io/sitemap.xml

@@ -11,20 +11,29 @@ a { color: inherit; white-space: nowrap; text-decoration-thickness: 1px; text-un
 a:hover { text-decoration-thickness: 2px; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 
-header { display: flex; justify-content: space-between; padding: 12px var(--g); }
+header { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; justify-content: space-between; padding: 12px var(--g); }
 header a, header button { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 header a:hover, header button:hover { text-decoration: underline 1px; text-underline-offset: .25em; }
 nav { display: flex; gap: 28px; }
-nav button { color: var(--soft); }
 [hidden] { display: none !important; }
 
-main { display: grid; max-width: 1720px; margin: auto; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px); padding: 0 var(--g); }
-main > * { grid-column: 1 / -1; }
-h1 { font-size: clamp(34px, 4.3vw, 72px); font-weight: 400; line-height: 1.05; letter-spacing: -.03em; word-spacing: .05em; padding: clamp(40px, 7vw, 104px) 0 clamp(32px, 4vw, 64px); text-wrap: balance; }
+section { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px); padding: 0 max(var(--g), 50vw - 860px); }
+section > * { grid-column: 1 / -1; }
+
+/* One valley, one day: the page goes from morning mist down to the night sky, and each app sits in its own hour */
+.valley { position: relative; display: grid; grid-template-columns: 100%; overflow: clip; height: min(45vw, 92svh); min-height: 480px; }
+.valley > * { grid-area: 1 / 1; }
+.valley img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 50% 100%; }
+h1 { align-self: end; padding: 0 var(--g) 34.5cqh; font-size: clamp(38px, 5.5vw, 104px); font-weight: 500; line-height: 1; letter-spacing: -.035em; text-align: center; text-wrap: balance; color: #2c4854; }
+.valley { container-type: size; }
+.day { background: linear-gradient(#edf0f0 55%, #aeb9c4); }
+.dusk { --ink: #eef1f7; --soft: #c3cbdb; color: var(--ink); background: linear-gradient(#aeb9c4, #4f5f7c 16%, #2d3557 62%, #1d2342); }
+.night { --ink: #e9ecf6; color: var(--ink); background: linear-gradient(#1d2342, #12152a 60%, #050507); }
+.space { --ink: #f2e9e1; color: var(--ink); background: #050507; }
 h2 { font-size: clamp(26px, 2.1vw, 34px); font-weight: 400; line-height: 1.15; letter-spacing: -.025em; }
 p { text-wrap: pretty; }
 article { display: grid; grid-template-columns: subgrid; row-gap: 22px; align-items: start; }
-video { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; border-radius: var(--r); background: #1c2a31; grid-column: 1 / -1; }
+video { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; box-shadow: 0 30px 80px -30px rgb(10 16 40 / .45); border-radius: var(--r); background: #1c2a31; grid-column: 1 / -1; }
 .small, .note { color: var(--soft); }
 .small { font-size: 15px; margin-top: 12px; }
 .button { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; margin-right: 18px; background: var(--ink); color: var(--bg); border-radius: var(--r); text-decoration: none; white-space: nowrap; transition: background .2s; }
@@ -34,21 +43,21 @@ video { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; border-r
 #loft h2 { grid-column: 1 / 5; }
 #loft > p { grid-column: 5 / 9; }
 #loft > div { grid-column: 9 / -1; }
-.note { grid-column: 5 / 9; padding: clamp(80px, 12vw, 190px) 0; }
+.note { grid-column: 5 / 9; padding: clamp(72px, 9vw, 150px) 0 clamp(90px, 12vw, 200px); color: #3a4d57; }
 
 /* Two smaller ones, out of step */
-#pluck { grid-column: 1 / 8; }
-#afterglow { grid-column: 6 / -1; margin-top: clamp(72px, 9vw, 150px); }
+#pluck { grid-column: 1 / 8; margin-top: clamp(110px, 13vw, 220px); }
+#afterglow { grid-column: 6 / -1; margin-top: clamp(72px, 9vw, 150px); padding-bottom: clamp(90px, 12vw, 200px); }
 #pluck h2, #afterglow h2 { grid-column: 1 / span 2; }
-#pluck p, #afterglow p { grid-column: 3 / span 4; }
+#pluck p, #afterglow p { grid-column: 3 / -1; max-width: 34em; }
 
-#earshot { margin-top: clamp(96px, 13vw, 210px); grid-template-rows: 1fr auto; }
+#earshot { padding: clamp(40px, 5vw, 90px) 0 clamp(96px, 13vw, 210px); grid-template-rows: 1fr auto; }
 #earshot video { grid-column: 4 / -1; grid-row: 1 / 3; }
 #earshot h2 { grid-column: 1 / 4; grid-row: 1; align-self: end; }
 #earshot p { grid-column: 1 / 4; grid-row: 2; }
 
 /* The black hole takes the whole width of the page */
-#undertow { margin-top: clamp(96px, 13vw, 210px); padding-bottom: clamp(56px, 7vw, 110px); }
+#undertow { padding-bottom: clamp(56px, 7vw, 110px); }
 #undertow video { width: 100vw; margin-left: calc(50% - 50vw); max-width: none; border-radius: 0; }
 #undertow h2 { grid-column: 1 / 5; }
 #undertow p { grid-column: 5 / 9; }
@@ -60,15 +69,39 @@ video { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; border-r
 }
 
 @media (max-width: 1000px) {
-  main > article:not(#x) { grid-column: 1 / -1; grid-template-rows: none; }
-  main > article:not(#x) > * { grid-row: auto; }
-  main > article:not(#x) > video { grid-column: 1 / -1; }
-  main > article:not(#x) > h2 { grid-column: 1 / 5; }
-  main > article:not(#x) > :not(video, h2), main > .note { grid-column: 5 / -1; }
+  section > article:not(#x) { grid-column: 1 / -1; grid-template-rows: none; }
+  section > article:not(#x) > * { grid-row: auto; }
+  section > article:not(#x) > video { grid-column: 1 / -1; }
+  section > article:not(#x) > h2 { grid-column: 1 / 5; }
+  section > article:not(#x) > :not(video, h2), section > .note { grid-column: 5 / -1; }
 }
 @media (max-width: 600px) {
-  main > article:not(#x) { row-gap: 8px; }
-  main > article:not(#x) > :is(h2, p, div), main > .note { grid-column: 1 / -1; }
-  main > article:not(#x) > h2 { margin-top: 10px; }
+  section > article:not(#x) { row-gap: 8px; }
+  section > article:not(#x) > :is(h2, p, div), section > .note { grid-column: 1 / -1; }
+  section > article:not(#x) > h2 { margin-top: 10px; }
   #loft > div { margin-top: 12px; }
 }
+
+/* The words are made of what each app is made of. main.js splits them and says when they are on the screen. */
+.w { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .w { transition: transform .9s cubic-bezier(.2, .8, .2, 1), opacity .5s, background .35s, box-shadow .35s, color .35s; transition-delay: calc(var(--i) * 22ms); }
+  /* Loft: a pile that spreads out */
+  #loft .far .w { transform: translate(calc(var(--x) * -.82), calc(var(--y) * -.82)) rotate(calc((var(--r) - .5) * 24deg)); opacity: .35; }
+  /* Undertow: given back by the hole, long and thin at first */
+  #undertow .far .w { transform: translate(calc((50vw - var(--px)) * .8), -34vh) rotate(calc((var(--r) - .5) * 90deg)) scale(.25, 2.6); opacity: 0; }
+  #undertow .w { transition-duration: 1.5s, .7s; transition-delay: calc(var(--i) * 45ms); }
+}
+/* Pluck: every word comes loose, and the ones you drag over turn blue */
+#pluck p { line-height: 1.75; user-select: none; cursor: text; touch-action: pan-y; }
+#pluck .w { padding: 0 .28em; margin: 0 -.14em; border-radius: 5px; }
+#pluck p:not(.far) .w { background: #f5f6fa; color: #1b2540; box-shadow: 0 5px 12px -3px rgb(12 18 44 / .55); }
+#pluck p:not(.far) .w.on { background: #a9ccff; color: #0c2350; transform: translateY(-3px); box-shadow: 0 0 18px rgb(120 178 255 / .75); transition-delay: 0s; transition-duration: .16s; }
+/* Afterglow: what it was a moment ago is still behind it */
+#afterglow h2 { text-shadow: .03em -.36em 0 rgb(150 168 226 / .42), .06em -.66em 0 rgb(150 168 226 / .22), .09em -.91em 0 rgb(150 168 226 / .11); }
+/* Earshot: moved by the sound, in main.js */
+#earshot .w { transition: none; }
+#afterglow h2 { padding-top: .7em; }
+@media (min-width: 601px) { #afterglow p { padding-top: 1.05em; } }
+.lost { height: 100svh; }
+.valley img { pointer-events: none; }

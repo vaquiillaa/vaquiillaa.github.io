@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>vaquiillaa</title>
-<meta name="description" content="Small apps for Windows: Loft, Pluck, Afterglow, Earshot and Undertow.">
+<title>vaquiillaa | Apps for a crowded Windows desktop</title>
+<meta name="description" content="Windows apps for finding the right window, copying text you can’t select, going back to something you missed and tracing where a sound comes from.">
 <meta name="theme-color" content="#7c96ae">
 <link rel="canonical" href="https://vaquiillaa.github.io/">
 <link rel="icon" href="assets/loft.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vaquiillaa.github.io/">
-<meta property="og:title" content="vaquiillaa">
-<meta property="og:description" content="Small apps for Windows.">
+<meta property="og:title" content="vaquiillaa | Apps for a crowded Windows desktop">
+<meta property="og:description" content="Loft, Pluck, Afterglow, Earshot and Undertow: five Windows apps designed and written in Rust by vaquiillaa.">
 <meta property="og:image" content="https://vaquiillaa.github.io/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -21,58 +21,93 @@
 <body>
 <header>
   <a href="/">vaquiillaa</a>
-  <nav><button id="still" hidden>Pause videos</button> <a href="https://github.com/vaquiillaa">GitHub</a></nav>
+  <nav aria-label="Apps"><a href="#loft">Loft</a> <a href="#pluck">Pluck</a> <a href="#afterglow">Afterglow</a> <a href="#earshot">Earshot</a> <a href="#undertow">Undertow</a></nav>
+  <div><button id="still" hidden>Pause videos</button> <a href="https://github.com/vaquiillaa">GitHub</a></div>
 </header>
 <main>
 <div class="valley">
   <img src="assets/valley-far.webp" width="2400" height="1080" alt="" fetchpriority="high">
-  <h1>I make small apps for Windows.</h1>
+  <h1>Apps for a crowded desktop</h1>
   <img src="assets/valley-near.webp" width="2400" height="1080" alt="">
 </div>
 
 <section class="day">
+<div class="intro">
+  <p>I design these Windows apps and write them in Rust. Loft is free to download, and the other four are still in development.</p>
+  <a class="button" href="https://github.com/vaquiillaa/loft/releases/latest">Download Loft</a>
+</div>
 <article id="loft">
-  <video poster="assets/loft.webp" width="1600" height="1000" muted loop playsinline preload="none" aria-label="Loft: overlapping windows spread out over the desktop, the pointer passes over them, and typing bud brings up the budget"><source src="assets/loft-small.mp4" media="(max-width: 760px)"><source src="assets/loft.mp4"></video>
-  <h2>Loft</h2>
-  <p>Press Alt+Q and all your open windows spread out. Click the one you want, or type part of its name.</p>
-  <div>
-    <p><a class="button" href="https://github.com/vaquiillaa/loft/releases/latest">Download Loft</a> <a href="https://github.com/vaquiillaa/loft">Source code</a></p>
-    <p class="small">It's free. Windows will warn you the first time because the app isn't signed.</p>
+  <video poster="assets/loft.webp" width="1600" height="1000" muted loop playsinline preload="none" aria-label="Loft: overlapping windows spread out across the desktop, then typing “bud” brings the budget to the front"><source src="assets/loft-small.mp4" media="(max-width: 760px)"><source src="assets/loft.mp4"></video>
+  <div class="head">
+    <h2>Loft</h2>
+    <p class="lead">Find a window without digging through the taskbar.</p>
+  </div>
+  <div class="body">
+    <p>Press Alt+Q and your open windows spread out across the screen as live previews, so a video keeps playing while you look around. Click the window you want, or type a few letters of its name. If the app isn’t open yet, Loft launches it for you.</p>
+    <p class="facts"><span><kbd>Alt</kbd> <kbd>Q</kbd></span> <span>Free and open source (MIT)</span></p>
+    <p class="actions"><a class="button" href="https://github.com/vaquiillaa/loft/releases/latest">Download Loft</a> <a href="https://github.com/vaquiillaa/loft">View source</a></p>
+    <p class="small">Loft isn’t code-signed, so Windows shows a SmartScreen warning the first time you open it.</p>
   </div>
 </article>
-
-<p class="note">Loft is the only one you can download for now. The other four aren't out yet.</p>
 </section>
 
 <section class="dusk">
 <article id="pluck">
-  <video poster="assets/pluck.webp" width="1600" height="1000" muted loop playsinline preload="none" aria-label="Pluck: the words on the screen come loose, a column of prices is selected and added up, then the text in a picture is copied"><source src="assets/pluck-small.mp4" media="(max-width: 760px)"><source src="assets/pluck.mp4"></video>
-  <h2>Pluck</h2>
-  <p>For text you can't select, like a photo or an error message. Drag over it and it's copied. If it's a column of numbers, you also get the total.</p>
+  <video poster="assets/pluck.webp" width="1600" height="1000" muted loop playsinline preload="none" aria-label="Pluck: the words on the screen lift off, a column of prices is selected and added up, and the text in a picture is copied"><source src="assets/pluck-small.mp4" media="(max-width: 760px)"><source src="assets/pluck.mp4"></video>
+  <div class="head">
+    <h2>Pluck</h2>
+    <p class="lead">Copy the text you can’t select.</p>
+  </div>
+  <div class="body">
+    <p>Photos, paused videos and error messages are full of text that Windows won’t let you highlight. Press Alt+C, drag across the words, and they’re on your clipboard. Tables keep their columns when you paste them into a spreadsheet, and selecting a column of numbers gives you the total. Your PC does all the reading, so nothing on your screen is sent anywhere.</p>
+    <p class="facts"><span><kbd>Alt</kbd> <kbd>C</kbd></span> <span>In development</span></p>
+  </div>
 </article>
 
 <article id="afterglow">
   <video poster="assets/afterglow.webp" width="1600" height="1000" muted loop playsinline preload="none" aria-label="Afterglow: the screen goes back two minutes to a message that has since been closed, and its code is copied"><source src="assets/afterglow-small.mp4" media="(max-width: 760px)"><source src="assets/afterglow.mp4"></video>
-  <h2>Afterglow</h2>
-  <p>Scroll back through the last ten minutes of your screen. Good for codes you closed too fast. Nothing gets saved to disk.</p>
+  <div class="head">
+    <h2>Afterglow</h2>
+    <p class="lead">Go back to what was on your screen ten minutes ago.</p>
+  </div>
+  <div class="body">
+    <p>A login code disappears with its notification, or someone deletes a message before you’ve read it. Press Alt+Z, scroll back to when it was still there, and copy the text. Afterglow keeps about ten minutes of your screen in memory. It never writes the recording to disk, and closing the app erases it.</p>
+    <p class="facts"><span><kbd>Alt</kbd> <kbd>Z</kbd></span> <span>In development</span></p>
+  </div>
 </article>
 </section>
 
 <section class="night">
 <article id="earshot">
-  <video poster="assets/earshot.webp" width="1600" height="1000" muted loop playsinline preload="none" aria-label="Earshot: three apps send out rings of sound, and the music is turned down by scrolling over it"><source src="assets/earshot-small.mp4" media="(max-width: 760px)"><source src="assets/earshot.mp4"></video>
-  <h2>Earshot</h2>
-  <p>Shows which app is making noise. Scroll over it to turn it down. If a window is on the left, you hear it on the left.</p>
+  <video poster="assets/earshot.webp" width="1600" height="1000" muted loop playsinline preload="none" aria-label="Earshot: rings spread from three apps that are playing sound, and scrolling over the music turns it down"><source src="assets/earshot-small.mp4" media="(max-width: 760px)"><source src="assets/earshot.mp4"></video>
+  <div class="head">
+    <h2>Earshot</h2>
+    <p class="lead">Find out which app is making that sound.</p>
+  </div>
+  <div class="body">
+    <p>Press Alt+X and rings spread from every app that’s playing audio, moving in time with it. Scroll over an app to change its volume, or click to mute it. While Earshot is running, sound also follows your windows: move a video to the left of the screen and you hear it on the left.</p>
+    <p class="facts"><span><kbd>Alt</kbd> <kbd>X</kbd></span> <span>In development</span></p>
+  </div>
 </article>
 </section>
 
 <section class="space">
 <article id="undertow">
   <video poster="assets/undertow.webp" width="1600" height="1000" muted loop playsinline preload="none" aria-label="Undertow: a black hole opens in the middle of the desktop, swallows every window, and then the desktop comes back"><source src="assets/undertow-small.mp4" media="(max-width: 760px)"><source src="assets/undertow.mp4"></video>
-  <h2>Undertow</h2>
-  <p>A black hole that eats your desktop. You get it back at the end. It isn't useful.</p>
+  <div class="head">
+    <h2>Undertow</h2>
+    <p class="lead">Drop your whole desktop into a black hole.</p>
+  </div>
+  <div class="body">
+    <p>Undertow is a graphics experiment with no practical use. It draws a black hole over your screen in real time, and your windows bend and stretch as they fall in. The real ones stay where you left them, and your desktop is back when it ends.</p>
+    <p class="facts"><span>In development</span></p>
+  </div>
 </article>
 </section>
 </main>
+<footer>
+  <p>The people and messages in these videos are made up.</p>
+  <p><a href="https://github.com/vaquiillaa/loft/issues">Report a problem with Loft</a></p>
+</footer>
 </body>
 </html>

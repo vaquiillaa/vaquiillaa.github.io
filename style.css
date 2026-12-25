@@ -11,56 +11,74 @@ a { color: inherit; white-space: nowrap; text-decoration-thickness: 1px; text-un
 a:hover { text-decoration-thickness: 2px; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 
-header { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; justify-content: space-between; padding: 12px var(--g); }
+header { position: absolute; z-index: 2; inset: 0 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; padding: 12px var(--g); }
+header button { white-space: nowrap; }
 header a, header button { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 header a:hover, header button:hover { text-decoration: underline 1px; text-underline-offset: .25em; }
-nav { display: flex; gap: 28px; }
+header nav, header div { display: flex; gap: clamp(18px, 2vw, 28px); }
+html { scroll-padding-top: 32px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (max-width: 860px) { header nav { display: none; } }
+header > a { justify-self: start; }
+header > div { grid-column: 3; justify-self: end; }
 [hidden] { display: none !important; }
 
 section { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px); padding: 0 max(var(--g), 50vw - 860px); }
-section > * { grid-column: 1 / -1; }
+section > *, article > * { grid-column: 1 / -1; }
 
 /* One valley, one day: the page goes from morning mist down to the night sky, and each app sits in its own hour */
-.valley { position: relative; display: grid; grid-template-columns: 100%; overflow: clip; height: min(45vw, 92svh); min-height: 480px; }
+.valley { position: relative; display: grid; grid-template-columns: 100%; overflow: clip; height: min(42vw, 62svh); min-height: 400px; }
 .valley > * { grid-area: 1 / 1; }
 .valley img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 50% 100%; }
-h1 { align-self: end; padding: 0 var(--g) 34.5cqh; font-size: clamp(38px, 5.5vw, 104px); font-weight: 500; line-height: 1; letter-spacing: -.035em; text-align: center; text-wrap: balance; color: #2c4854; }
+/* The picture is 20:9 and covers the box, so the ridge under the title is at 37.5% of its height, not of the box */
+h1 { align-self: end; padding: 0 var(--g) max(37.5cqh, 16.9cqw); font-size: clamp(38px, 5.5vw, 104px); font-weight: 500; line-height: 1; letter-spacing: -.035em; text-align: center; text-wrap: balance; color: #2c4854; }
 .valley { container-type: size; }
-.day { background: linear-gradient(#edf0f0 55%, #aeb9c4); }
+.day { --soft: #33454e; padding-bottom: clamp(90px, 12vw, 200px); background: linear-gradient(#edf0f0 55%, #aeb9c4); }
 .dusk { --ink: #eef1f7; --soft: #c3cbdb; color: var(--ink); background: linear-gradient(#aeb9c4, #4f5f7c 16%, #2d3557 62%, #1d2342); }
-.night { --ink: #e9ecf6; color: var(--ink); background: linear-gradient(#1d2342, #12152a 60%, #050507); }
-.space { --ink: #f2e9e1; color: var(--ink); background: #050507; }
-h2 { font-size: clamp(26px, 2.1vw, 34px); font-weight: 400; line-height: 1.15; letter-spacing: -.025em; }
+.night { --ink: #e9ecf6; --soft: #b4bacf; color: var(--ink); background: linear-gradient(#1d2342, #12152a 60%, #050507); }
+.space { --ink: #f2e9e1; --soft: #b9b1aa; color: var(--ink); background: #050507; }
+h2 { font-size: clamp(32px, 3vw, 48px); font-weight: 500; line-height: 1.1; letter-spacing: -.025em; }
 p { text-wrap: pretty; }
 article { display: grid; grid-template-columns: subgrid; row-gap: 22px; align-items: start; }
 video { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; box-shadow: 0 30px 80px -30px rgb(10 16 40 / .45); border-radius: var(--r); background: #1c2a31; grid-column: 1 / -1; }
-.small, .note { color: var(--soft); }
-.small { font-size: 15px; margin-top: 12px; }
+.intro { max-width: 32em; margin: 0 auto; padding: clamp(28px, 3.5vw, 56px) 0 clamp(48px, 6vw, 96px); font-size: clamp(19px, 1.6vw, 24px); line-height: 1.45; text-align: center; text-wrap: balance; }
+.lead { margin-top: 8px; font-size: clamp(20px, 1.6vw, 25px); line-height: 1.35; letter-spacing: -.012em; }
+.body { max-width: 38em; }
+.facts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 22px; font-size: 15px; }
+kbd { display: inline-block; min-width: 34px; padding: 4px 10px 5px; font: inherit; font-weight: 500; line-height: 1.4; text-align: center; border: 1px solid color-mix(in srgb, var(--ink) 38%, transparent); border-bottom-width: 3px; border-radius: 6px; }
+.facts, .small { color: var(--soft); }
+kbd { color: var(--ink); }
+.intro p { text-wrap: balance; }
+.intro .button { margin: 24px 0 0; font-size: 17px; }
+.actions { margin-top: 26px; }
+.small { font-size: 15px; margin-top: 14px; }
+footer { --ink: #f2e9e1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 28px max(var(--g), 50vw - 860px) 40px; font-size: 15px; color: #b9b1aa; background: #050507; }
 .button { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; margin-right: 18px; background: var(--ink); color: var(--bg); border-radius: var(--r); text-decoration: none; white-space: nowrap; transition: background .2s; }
 .button:hover { background: #2f5d73; }
 .button:active { transform: translateY(1px); }
 
-#loft h2 { grid-column: 1 / 5; }
-#loft > p { grid-column: 5 / 9; }
-#loft > div { grid-column: 9 / -1; }
-.note { grid-column: 5 / 9; padding: clamp(72px, 9vw, 150px) 0 clamp(90px, 12vw, 200px); color: #3a4d57; }
-
-/* Two smaller ones, out of step */
-#pluck { grid-column: 1 / 8; margin-top: clamp(110px, 13vw, 220px); }
-#afterglow { grid-column: 6 / -1; margin-top: clamp(72px, 9vw, 150px); padding-bottom: clamp(90px, 12vw, 200px); }
-#pluck h2, #afterglow h2 { grid-column: 1 / span 2; }
-#pluck p, #afterglow p { grid-column: 3 / -1; max-width: 34em; }
-
-#earshot { padding: clamp(40px, 5vw, 90px) 0 clamp(96px, 13vw, 210px); grid-template-rows: 1fr auto; }
-#earshot video { grid-column: 4 / -1; grid-row: 1 / 3; }
-#earshot h2 { grid-column: 1 / 4; grid-row: 1; align-self: end; }
-#earshot p { grid-column: 1 / 4; grid-row: 2; }
+#pluck { margin-top: clamp(72px, 9vw, 150px); }
+#afterglow { margin-top: clamp(80px, 11vw, 190px); padding-bottom: clamp(80px, 10vw, 170px); }
+#earshot { padding: clamp(40px, 5vw, 90px) 0 clamp(80px, 11vw, 180px); }
+#undertow { padding-bottom: clamp(56px, 7vw, 110px); }
+@media (min-width: 1001px) {
+  /* The wide ones fit on the screen together with their name, whatever its height */
+  #loft, #afterglow { margin-inline: max(0px, (100% - (100svh - 170px) * 1.6) / 2); }
+  :is(#loft, #afterglow, #undertow) .head { grid-column: 1 / 7; }
+  :is(#loft, #afterglow, #undertow) .body { grid-column: 7 / -1; padding-top: .5em; }
+  #afterglow .body { padding-top: 2.6em; }
+  /* The other two have their text at the side, one on each */
+  #pluck, #earshot { grid-template-rows: 1fr auto; }
+  #pluck video { grid-column: 1 / 9; grid-row: 1 / 3; }
+  #pluck > div { grid-column: 9 / -1; }
+  #earshot video { grid-column: 5 / -1; grid-row: 1 / 3; }
+  #earshot > div { grid-column: 1 / 5; }
+  :is(#pluck, #earshot) .head { grid-row: 1; align-self: end; }
+  :is(#pluck, #earshot) .body { grid-row: 2; }
+}
 
 /* The black hole takes the whole width of the page */
-#undertow { padding-bottom: clamp(56px, 7vw, 110px); }
-#undertow video { width: 100vw; margin-left: calc(50% - 50vw); max-width: none; border-radius: 0; }
-#undertow h2 { grid-column: 1 / 5; }
-#undertow p { grid-column: 5 / 9; }
+#undertow video { width: 100vw; margin-left: calc(50% - 50vw); max-width: none; max-height: 78svh; object-fit: cover; border-radius: 0; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     #undertow video { animation: swallow linear both; animation-timeline: view(); animation-range: entry 10% cover 50%; }
@@ -68,19 +86,7 @@ video { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; box-shad
   }
 }
 
-@media (max-width: 1000px) {
-  section > article:not(#x) { grid-column: 1 / -1; grid-template-rows: none; }
-  section > article:not(#x) > * { grid-row: auto; }
-  section > article:not(#x) > video { grid-column: 1 / -1; }
-  section > article:not(#x) > h2 { grid-column: 1 / 5; }
-  section > article:not(#x) > :not(video, h2), section > .note { grid-column: 5 / -1; }
-}
-@media (max-width: 600px) {
-  section > article:not(#x) { row-gap: 8px; }
-  section > article:not(#x) > :is(h2, p, div), section > .note { grid-column: 1 / -1; }
-  section > article:not(#x) > h2 { margin-top: 10px; }
-  #loft > div { margin-top: 12px; }
-}
+@media (max-width: 600px) { article { row-gap: 18px; } }
 
 /* The words are made of what each app is made of. main.js splits them and says when they are on the screen. */
 .w { display: inline-block; }
@@ -93,15 +99,16 @@ video { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; box-shad
   #undertow .w { transition-duration: 1.5s, .7s; transition-delay: calc(var(--i) * 45ms); }
 }
 /* Pluck: every word comes loose, and the ones you drag over turn blue */
-#pluck p { line-height: 1.75; user-select: none; cursor: text; touch-action: pan-y; }
+#pluck .lead { line-height: 1.6; user-select: none; cursor: text; touch-action: pan-y; }
 #pluck .w { padding: 0 .28em; margin: 0 -.14em; border-radius: 5px; }
-#pluck p:not(.far) .w { background: #f5f6fa; color: #1b2540; box-shadow: 0 5px 12px -3px rgb(12 18 44 / .55); }
-#pluck p:not(.far) .w.on { background: #a9ccff; color: #0c2350; transform: translateY(-3px); box-shadow: 0 0 18px rgb(120 178 255 / .75); transition-delay: 0s; transition-duration: .16s; }
+#pluck .lead:not(.far) .w { background: #f5f6fa; color: #1b2540; box-shadow: 0 5px 12px -3px rgb(12 18 44 / .55); }
+#pluck .lead:not(.far) .w.on { background: #a9ccff; color: #0c2350; transform: translateY(-3px); box-shadow: 0 0 18px rgb(120 178 255 / .75); transition-delay: 0s; transition-duration: .16s; }
 /* Afterglow: what it was a moment ago is still behind it */
 #afterglow h2 { text-shadow: .03em -.36em 0 rgb(150 168 226 / .42), .06em -.66em 0 rgb(150 168 226 / .22), .09em -.91em 0 rgb(150 168 226 / .11); }
 /* Earshot: moved by the sound, in main.js */
 #earshot .w { transition: none; }
 #afterglow h2 { padding-top: .7em; }
-@media (min-width: 601px) { #afterglow p { padding-top: 1.05em; } }
 .lost { height: 100svh; }
 .valley img { pointer-events: none; }
+/* No hairline of page colour between sections when the browser rounds their height */
+section + section, footer { margin-top: -1px; }

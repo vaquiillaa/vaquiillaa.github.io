@@ -9,8 +9,8 @@ const label = () => { still.textContent = paused ? 'Play videos' : 'Pause videos
 still.addEventListener('click', () => { paused = !paused; label(); videos.forEach(run); });
 still.hidden = false; label();
 
-// The text of each app behaves like that app. Without this file it is just text.
-const texts = [...document.querySelectorAll('#loft h2, #loft > p, #pluck p, #earshot h2, #earshot p, #undertow h2, #undertow p')];
+// The headline of each app behaves like that app. Without this file it is just text.
+const texts = [...document.querySelectorAll('#loft h2, #loft .lead, #pluck .lead, #earshot h2, #earshot .lead, #undertow h2, #undertow .lead')];
 for (const t of texts) {
   let i = 0;
   t.innerHTML = t.textContent.split(' ').map(w => `<span class="w" style="--i:${i++};--r:${(i * .618) % 1}">${w}</span>`).join(' ');
@@ -29,7 +29,7 @@ const near = new IntersectionObserver(all => all.forEach(e => {
 texts.forEach(t => near.observe(t));
 
 // Pluck: drag over the words to take them.
-const pluck = document.querySelector('#pluck p'), words = [...pluck.children];
+const pluck = document.querySelector('#pluck .lead'), words = [...pluck.children];
 let from = -1;
 const under = e => words.indexOf(document.elementFromPoint(e.clientX, e.clientY)?.closest('.w'));
 const mark = (a, b) => words.forEach((w, i) => w.classList.toggle('on', a >= 0 && i >= Math.min(a, b) && i <= Math.max(a, b)));
